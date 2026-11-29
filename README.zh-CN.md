@@ -84,7 +84,9 @@ pure-design-skill/
     ├── lint.mjs      # 反 AI 味 lint（每次写完后跑）
     ├── validate.mjs  # 交付校验（完成前跑）
     ├── visual.mjs    # 真浏览器视觉自检（每次写完后跑）
-    └── visual-check.mjs # visual.mjs 用的 Chromium 检查
+    ├── visual-check.mjs # visual.mjs 用的 Chromium 检查
+    ├── export-png.mjs # 给对话看的完整页面 PNG 预览
+    └── sync-upstream.mjs # 对比上游资产树（维护用）
 ```
 
 ## 脚本
@@ -95,8 +97,10 @@ pure-design-skill/
 | `node scripts/index.mjs --check` | 资产变动后 / CI | 校验候选存在，且 `catalog.md` 是最新的 |
 | `node scripts/lint.mjs <file.html>` | 每次写完后 | 确定性反 AI 味检查；退出码 1 = 有 P0/P1 要修 |
 | `node scripts/visual.mjs <file.html>` | 每次写完后 | 真浏览器视觉自检（390/1440）；退出码 1 = 有 P0（如横向溢出） |
+| `node scripts/export-png.mjs <file.html>` | 生成完成后 | 完整页面 PNG 预览（默认 1440px；移动端加 `--width 390`） |
 | `node scripts/validate.mjs <file.html>` | 完成前 | doctype / `</html>` / 长度 / 不依赖外部资源 |
-| `node --test` | 改完脚本后 | 回归用例（15 个） |
+| `node scripts/sync-upstream.mjs` | 更新资产时 | 按 Git blob SHA 对比上游与 `assets/`；默认只读，`--apply` 才写入 |
+| `node --test` | 改完脚本后 | 回归用例（18 个） |
 
 运行时 agent 只读 `catalog.md` 和命中的资产；`index.mjs` 是构建期工具。
 

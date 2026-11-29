@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — PNG 预览图
+
+- 新增 `scripts/export-png.mjs`：用本机 Chromium 截完整页面 PNG，默认 1440px，可用 `--width 390` 出移动端预览。
+- 新增 `scripts/sync-upstream.mjs`：按 Git blob SHA 对比上游资产树；默认只读，`--apply` 写入，`--prune` 删除上游已移除文件。
+- SKILL.md 增加第 12 步：生成后把 PNG 用 Markdown 图片给用户看；需要交互再打开 HTML。
+- 新增 3 个用例（导出 1、同步对比 2；总数 18）。
+
 ## 0.2.1 — 真实图片策略
 
 - 输出契约允许内联 `data:image/...;base64`，继续禁止 `http(s)://` 外链；单张约 ≤1MB。

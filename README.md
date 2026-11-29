@@ -84,7 +84,9 @@ pure-design-skill/
     ├── lint.mjs      # anti-AI-slop lint (run after each write)
     ├── validate.mjs  # delivery validation (run before finishing)
     ├── visual.mjs    # real-browser visual check (run after each write)
-    └── visual-check.mjs # Chromium checks used by visual.mjs
+    ├── visual-check.mjs # Chromium checks used by visual.mjs
+    ├── export-png.mjs # full-page PNG preview for the chat
+    └── sync-upstream.mjs # compare upstream asset trees (maintenance)
 ```
 
 ## Scripts
@@ -95,8 +97,10 @@ pure-design-skill/
 | `node scripts/index.mjs --check` | after changing assets / CI | candidates exist and `catalog.md` is current |
 | `node scripts/lint.mjs <file.html>` | after each write | deterministic anti-AI-slop check; exit 1 = P0/P1 to fix |
 | `node scripts/visual.mjs <file.html>` | after each write | real Chromium at 390/1440; exit 1 = P0 (e.g. horizontal overflow) |
+| `node scripts/export-png.mjs <file.html>` | after generating | full-page PNG preview (default 1440px; `--width 390` for mobile) |
 | `node scripts/validate.mjs <file.html>` | before finishing | doctype / `</html>` / length / no external resources |
-| `node --test` | after changing scripts | regression suite (15 cases) |
+| `node scripts/sync-upstream.mjs` | when updating assets | compare upstream vs `assets/` by Git blob SHA; read-only unless `--apply` |
+| `node --test` | after changing scripts | regression suite (18 cases) |
 
 At runtime the agent reads only `catalog.md` and the matched assets; `index.mjs` is a build-time tool.
 

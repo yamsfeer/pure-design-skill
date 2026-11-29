@@ -42,6 +42,7 @@ triggers:
 9. **视觉自检**（真浏览器，确定性）：跑 `node scripts/visual.mjs <file>`，在 390 与 1440 宽度下实测横向溢出、文字对比度、触控目标、标题层级、空 section。**P0 必须清零**（横向溢出是硬伤），P1 尽量修。没有本机 Chromium 时会自动跳过，不阻断交付。
 10. **交付校验**：跑 `node scripts/validate.mjs <file>`，确认自包含、没截断。
 11. **归档**：写到语义文件名（从 brief 派生，中英文混排），已存在就 `+v2`/`+v3`。
+12. **预览图**：跑 `node scripts/export-png.mjs <file>`（默认 1440px、完整页面；移动端可加 `--width 390`），把生成的 PNG 用 Markdown 图片给用户看。用户要交互时再打开 HTML。
 
 ## 指令优先级（冲突时按此裁决）
 
@@ -73,7 +74,7 @@ triggers:
 | `SKILL_DIR/assets/design-templates/<id>/` | 模板（SKILL.md + assets/template.html + references/） |
 | `SKILL_DIR/assets/directions/<id>.md` | 视觉方向 |
 | `SKILL_DIR/assets/craft/<id>.md` | 工艺参考 |
-| `SKILL_DIR/scripts/lint.mjs` / `scripts/validate.mjs` / `scripts/visual.mjs` | 确定性质检脚本（字符串 lint / 交付校验 / 真浏览器视觉自检） |
+| `SKILL_DIR/scripts/lint.mjs` / `scripts/validate.mjs` / `scripts/visual.mjs` / `scripts/export-png.mjs` | 确定性质检与预览脚本（字符串 lint / 交付校验 / 真浏览器视觉自检 / PNG 预览图） |
 
 如果你（agent）知道本 skill 的安装路径就直接用；否则先定位本 SKILL.md，或用 `PURE_DESIGN_DIR` 环境变量。
 

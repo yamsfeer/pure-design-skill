@@ -23,7 +23,7 @@ let warned = false;
 const warnOnce = (msg) => { if (!warned) { warned = true; process.stderr.write(`[visual-check] ${msg}\n`); } };
 
 /* ─── 找 playwright-core（项目内 → 全局 npm → 直接给 chromium 路径）──────── */
-function loadPlaywright() {
+export function loadPlaywright() {
   try { return require('playwright-core'); } catch { /* 继续找 */ }
   try { return require('playwright'); } catch { /* 继续找 */ }
   try {
