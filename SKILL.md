@@ -53,7 +53,8 @@ triggers:
 ## 输出契约（HARD REQUIREMENTS）
 
 - 只输出一个完整自包含 HTML（`<!doctype html>` 到 `</html>`）。
-- CSS 全内联在 `<style>`；禁止任何外部资源（字体 / 图片 / CDN / JS / 外链）。
+- CSS 全内联在 `<style>`；字体 / CDN / JS 一律不外链。
+- 图片：有真实素材就内联 `data:image/...;base64,...`（单张约 ≤1MB）；没有就 CSS 占位。禁止 `http(s)://` 图片 URL，不要编造图库地址。图片写 `alt`（装饰图写 `alt=""`）。
 - 用模板的 `:root` 变量体系，把 DESIGN.md 配色精确映射到 `--bg/--surface/--fg/--muted/--border/--accent`，别另造 hex。
 - 每个顶层 `<section>` 加 `data-od-id`。
 - 中文 brief → 界面文案用中文。

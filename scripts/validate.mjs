@@ -26,11 +26,13 @@ if (!/<!doctype html/i.test(head)) problems.push('缺少 <!doctype html> 声明'
 if (!/<\/html>\s*$/i.test(html.trimEnd())) problems.push('缺 </html>（可能被截断）');
 if (html.length < 100) problems.push(`内容过短（${html.length} 字节）`);
 
-// 自包含检查：禁止任何外部资源（字体/图片/CDN/JS/外链）
+// 自包含检查：禁止任何外部资源（字体/图片/CDN/JS/外链）；内联 data: 图片允许
 const extRefs = [
   ...html.matchAll(/<link[^>]+href=["']https?:\/\//gi),
   ...html.matchAll(/<script[^>]+src=["']https?:\/\//gi),
   ...html.matchAll(/<img[^>]+src=["']https?:\/\//gi),
+  ...html.matchAll(/<img[^>]+srcset=["'][^"']*https?:\/\//gi),
+  ...html.matchAll(/url\(\s*["']?https?:\/\//gi),
 ];
 if (extRefs.length) problems.push(`引用了 ${extRefs.length} 处外部资源（必须自包含、零外部依赖）`);
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 — 真实图片策略
+
+- 输出契约允许内联 `data:image/...;base64`，继续禁止 `http(s)://` 外链；单张约 ≤1MB。
+- `scripts/validate.mjs` 增加 CSS `url(http...)` 与 `<img srcset>` 的外链检查。
+- 新增 3 个 validate 用例（总数 15）。
+
 ## 0.2.0 — 并入 CLI 0.2.0 的可用性改进
 
 CLI 仓库（`yamsfeer/pure-design`）已归档，本仓库成为 Pure Design 的唯一维护线。本次把 CLI 分支

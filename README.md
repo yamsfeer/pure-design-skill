@@ -96,7 +96,7 @@ pure-design-skill/
 | `node scripts/lint.mjs <file.html>` | after each write | deterministic anti-AI-slop check; exit 1 = P0/P1 to fix |
 | `node scripts/visual.mjs <file.html>` | after each write | real Chromium at 390/1440; exit 1 = P0 (e.g. horizontal overflow) |
 | `node scripts/validate.mjs <file.html>` | before finishing | doctype / `</html>` / length / no external resources |
-| `node --test` | after changing scripts | regression suite (12 cases) |
+| `node --test` | after changing scripts | regression suite (15 cases) |
 
 At runtime the agent reads only `catalog.md` and the matched assets; `index.mjs` is a build-time tool.
 

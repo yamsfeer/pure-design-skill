@@ -96,7 +96,7 @@ pure-design-skill/
 | `node scripts/lint.mjs <file.html>` | 每次写完后 | 确定性反 AI 味检查；退出码 1 = 有 P0/P1 要修 |
 | `node scripts/visual.mjs <file.html>` | 每次写完后 | 真浏览器视觉自检（390/1440）；退出码 1 = 有 P0（如横向溢出） |
 | `node scripts/validate.mjs <file.html>` | 完成前 | doctype / `</html>` / 长度 / 不依赖外部资源 |
-| `node --test` | 改完脚本后 | 回归用例（12 个） |
+| `node --test` | 改完脚本后 | 回归用例（15 个） |
 
 运行时 agent 只读 `catalog.md` 和命中的资产；`index.mjs` 是构建期工具。
 
