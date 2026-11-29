@@ -24,7 +24,7 @@ triggers:
 1. **判断任务类型**（靠语义理解，别用关键词正则）：读 brief，判断它属于下面 6 类之一——
    `web` / `dashboard` / `mobile` / `deck` / `editorial` / `brand`。判断依据是「意思」不是「词」：用户说「数据看板」就该归 dashboard，说「在手机上用的东西」就该归 mobile。
 2. **查目录收窄**：读 `catalog.md`（本 SKILL.md 同级目录），按任务类型从「一、任务类型 → 候选」表拿到候选 skill / 模板。**只读 catalog + 命中的资产，不要翻 assets/ 目录。**
-   若 `catalog.md` 不存在（例如用了不含生成产物的旧版本），先跑一次 `node scripts/index.mjs` 生成，再继续。
+   若 `catalog.md` 不存在（例如用了不含生成产物的旧版本），先跑一次 `node scripts/index.mjs` 生成，再继续。候选 id 如果在 `assets/` 里不存在，换同类型的真实候选，不要补一个不存在的 id。
 3. **选设计系统**：默认 `default`。只有用户**点名品牌**（如「要 Stripe 风格」）才在 catalog.md「二、设计系统索引」里按名字查，命中后 read 对应 `DESIGN.md`。
 4. **选视觉方向**：从 catalog.md「三、视觉方向」的 5 个里挑 1 个，read 对应 `.md`。
 5. **grilling 澄清**：信息不够就问，**一次一个问题、带推荐答案**，等用户回答再继续。能自己推断的别问；只有「会实质改变结果的决定」才问（目标受众 / 内容规模 / 硬性约束 / 品牌资产）。用户贴 logo、色值、参考图，也在这里接收。
@@ -36,12 +36,19 @@ triggers:
    - 设计系统：`assets/design-systems/<id>/DESIGN.md`
    - 方向：`assets/directions/<id>.md`
    - craft：按 catalog.md「四」里的映射选 3–4 个，read `assets/craft/<id>.md`
-   - 模板：`assets/design-templates/<id>/SKILL.md` + 它的 `assets/template.html`（种子骨架）+ `references/layouts.md`（区块库）+ `references/checklist.md`（自检清单）
+   - 模板：`assets/design-templates/<id>/SKILL.md` + 它的 `assets/template.html`（种子骨架）+ `references/layouts.md`（区块库）+ `references/checklist.md`（自检清单）。模板没有 `template.html` 时，读同目录的 `example.html` 当参考成品；两者都没有就换一个同类型模板。
 7. **生成循环**：写完整 HTML → 对照自检清单逐条自查 → 不达标就修 → 直到满意。**最多 6 版**，达到满意就停，别硬凑轮数。第 2 版起优先用局部替换（改一个 section / 一段 CSS），不要整页重写。
 8. **写后 lint**（字符串级，确定性）：每写一版后跑 `node scripts/lint.mjs <file>`，P0/P1 必须修，P2 尽量修。
 9. **视觉自检**（真浏览器，确定性）：跑 `node scripts/visual.mjs <file>`，在 390 与 1440 宽度下实测横向溢出、文字对比度、触控目标、标题层级、空 section。**P0 必须清零**（横向溢出是硬伤），P1 尽量修。没有本机 Chromium 时会自动跳过，不阻断交付。
 10. **交付校验**：跑 `node scripts/validate.mjs <file>`，确认自包含、没截断。
 11. **归档**：写到语义文件名（从 brief 派生，中英文混排），已存在就 `+v2`/`+v3`。
+
+## 指令优先级（冲突时按此裁决）
+
+1. **输出契约** —— 硬约束，任何情况下不得违背。
+2. **设计系统** —— 用户点名品牌时，颜色、字体、组件以它为准。
+3. **视觉方向** —— 版式气质、间距、字体搭配；未点名品牌时配色也由它决定；与设计系统冲突时配色让位。
+4. **技能 / 工艺** —— 通用审美与质量底线；被上面三层覆盖的部分降级处理。
 
 ## 输出契约（HARD REQUIREMENTS）
 

@@ -70,6 +70,7 @@ pure-design-skill/
 ├── SKILL.md          # 工作流：两段式 + 输出契约
 ├── README.md         # 英文说明（本文件为 README.zh-CN.md）
 ├── catalog.md        # 资产目录，由 scripts/index.mjs 生成 —— 选型入口
+├── test/             # node --test 回归用例
 ├── assets/           # 82MB 抽离自 OpenDesign 的资产
 │   ├── skills/           162 个技能（frontend-design、taste-skill、gsap-* …）
 │   ├── design-systems/   151 个设计系统（DESIGN.md 品牌契约）
@@ -78,9 +79,12 @@ pure-design-skill/
 │   ├── directions/       5 个视觉方向
 │   └── prompt-templates/ 图像/视频提示词模板（不参与 HTML 流程）
 └── scripts/          # 确定性代码，零依赖（纯 Node 内置模块）
-    ├── index.mjs     # 资产变动后重新生成 catalog.md
+    ├── index.mjs     # 重新生成 catalog.md；--check 校验候选与新鲜度
+    ├── task-types.mjs # 任务类型 → 候选资产（单一事实源）
     ├── lint.mjs      # 反 AI 味 lint（每次写完后跑）
-    └── validate.mjs  # 交付校验（完成前跑）
+    ├── validate.mjs  # 交付校验（完成前跑）
+    ├── visual.mjs    # 真浏览器视觉自检（每次写完后跑）
+    └── visual-check.mjs # visual.mjs 用的 Chromium 检查
 ```
 
 ## 脚本
@@ -88,9 +92,11 @@ pure-design-skill/
 | 脚本 | 什么时候跑 | 干什么 |
 |---|---|---|
 | `node scripts/index.mjs` | 资产变动后（一次性） | 扫描 `assets/` → 重新生成 `catalog.md` |
+| `node scripts/index.mjs --check` | 资产变动后 / CI | 校验候选存在，且 `catalog.md` 是最新的 |
 | `node scripts/lint.mjs <file.html>` | 每次写完后 | 确定性反 AI 味检查；退出码 1 = 有 P0/P1 要修 |
 | `node scripts/visual.mjs <file.html>` | 每次写完后 | 真浏览器视觉自检（390/1440）；退出码 1 = 有 P0（如横向溢出） |
 | `node scripts/validate.mjs <file.html>` | 完成前 | doctype / `</html>` / 长度 / 不依赖外部资源 |
+| `node --test` | 改完脚本后 | 回归用例（12 个） |
 
 运行时 agent 只读 `catalog.md` 和命中的资产；`index.mjs` 是构建期工具。
 

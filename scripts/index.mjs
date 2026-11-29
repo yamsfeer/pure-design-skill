@@ -7,9 +7,10 @@
  *
  * 用法: node scripts/index.mjs
  */
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TASK_TYPES, checkTaskTypeAssets } from './task-types.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SKILLS_DIR = join(ROOT, 'assets/skills');
@@ -17,17 +18,6 @@ const DS_DIR = join(ROOT, 'assets/design-systems');
 const TEMPLATES_DIR = join(ROOT, 'assets/design-templates');
 const CRAFT_DIR = join(ROOT, 'assets/craft');
 const DIRECTIONS_DIR = join(ROOT, 'assets/directions');
-
-/* ─── 任务类型 → 模板 / skill 候选（收窄核心，与 SKILL.md 一致） ─────────── */
-// 与 pure-design/src/task-types.mjs 保持一致（改一处要同步另一处；长期应改为共享一份 JSON）
-const TASK_TYPES = {
-  web:       { label: 'Web 落地页/营销页',   templates: ['web-prototype', 'saas-landing', 'waitlist-page', 'pricing-page'], skills: ['frontend-design', 'taste-skill', 'copywriting', 'marketing-psychology'] },
-  dashboard: { label: 'Dashboard / 数据工具', templates: ['dashboard', 'live-dashboard', 'github-dashboard', 'kanban-board'], skills: ['frontend-design', 'd3-visualization', 'data-report'] },
-  mobile:    { label: '移动端界面',          templates: ['mobile-app', 'mobile-onboarding'], skills: ['frontend-design', 'swiftui-design', 'imagegen-frontend-mobile'] },
-  deck:      { label: '演示文稿 / Deck',     templates: ['simple-deck', 'replit-deck', 'kami-deck'], skills: ['deck-open-slide-canvas', 'frontend-slides'] },
-  editorial: { label: '编辑/杂志风页面',     templates: ['web-prototype', 'magazine-poster', 'blog-post'], skills: ['frontend-design', 'taste-skill', 'copywriting'] },
-  brand:     { label: '品牌页 / 作品集',     templates: ['web-prototype', 'open-design-landing', 'image-poster'], skills: ['brand-extract', 'brand-guidelines', 'design-md', 'frontend-design'] },
-};
 
 /* craft 选择：默认 4 个；dashboard / mobile-app 模板有覆盖 */
 const DEFAULT_CRAFT = ['typography', 'color', 'anti-ai-slop', 'accessibility-baseline'];
@@ -203,5 +193,21 @@ const skills = skillIndex();
 const templates = templateIndex();
 const crafts = craftList();
 
-writeFileSync(join(ROOT, 'catalog.md'), buildCatalog({ ds, dirs, skills, templates, crafts }), 'utf8');
+const catalogPath = join(ROOT, 'catalog.md');
+const catalog = buildCatalog({ ds, dirs, skills, templates, crafts });
+
+if (process.argv.includes('--check')) {
+  const problems = checkTaskTypeAssets();
+  const current = existsSync(catalogPath) ? readFileSync(catalogPath, 'utf8') : '';
+  if (current !== catalog) problems.push('catalog.md 与 assets/ 不一致：跑 node scripts/index.mjs 重新生成');
+
+  if (problems.length) {
+    console.error('✗ 资产目录校验失败：\n' + problems.map((p) => `- ${p}`).join('\n'));
+    process.exit(1);
+  }
+  console.log('✓ 候选表与 catalog.md 都是最新的');
+  process.exit(0);
+}
+
+writeFileSync(catalogPath, catalog, 'utf8');
 console.log(`✓ catalog.md 已生成：设计系统 ${ds.length} · 方向 ${dirs.length} · skill ${skills.length} · 模板 ${templates.length} · craft ${crafts.length}`);

@@ -187,13 +187,10 @@
 
 > 按模板选 3–4 个，read `assets/craft/<id>.md`。
 
-- 默认：typography / color / anti-ai-slop
-- 模板 `dashboard`：state-coverage / color / anti-ai-slop
-- 模板 `mobile-app`：typography / color / anti-ai-slop / state-coverage
-- 模板 `simple-deck`：typography / anti-ai-slop
-- 模板 `replit-deck`：typography / anti-ai-slop
+- 默认：typography / color / anti-ai-slop / accessibility-baseline
+- 模板 `dashboard`：state-coverage / accessibility-baseline / laws-of-ux
+- 模板 `mobile-app`：typography / color / anti-ai-slop / state-coverage / accessibility-baseline
 - 全部可用：accessibility-baseline / animation-discipline / anti-ai-slop / color / form-validation / laws-of-ux / rtl-and-bidi / state-coverage / typography / typography-hierarchy / typography-hierarchy-editorial
-- 按需参考（不默认注入）：accessibility-baseline / laws-of-ux / rtl-and-bidi / form-validation / animation-discipline / typography-hierarchy / typography-hierarchy-editorial
 
 ## 五、skill 长尾清单（149 个，按需）
 
